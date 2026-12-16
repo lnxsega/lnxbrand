@@ -41,12 +41,8 @@ a { color: inherit; }
 .micro { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .tenue { color: var(--tenue); }
 
-/* grano estático sobre todo, muy fino */
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .085;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-}
+/* grano de película en los fondos oscuros; nunca encima de las fotos (la placa la genera el script) */
+.espera::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--emulsion, none) 0 0 / var(--emulsion-t, 256px); }
 
 /* ---------- cabecera ---------- */
 header {
@@ -92,6 +88,9 @@ header {
 .portada .sup .marca-film { display: grid; justify-items: end; gap: 10px; }
 .portada .sup .marca-film .puntos { grid-template-columns: repeat(3, 8px); gap: 4px; }
 .portada .sup .marca-film .puntos i { width: 8px; height: 8px; }
+.portada canvas.fuga { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.portada.con-fuga canvas.fuga { display: block; }
+.portada.con-fuga .haz, .portada.con-fuga canvas.ruido { display: none; }   /* quedan de respaldo si no hay WebGL */
 .logo { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 14px; }
 .tab { position: relative; display: inline-block; font-family: "Doto", monospace; font-weight: 800; line-height: 1.2em; white-space: pre; }
 .tab::before, .tab .vivo {
@@ -105,7 +104,7 @@ header {
 .logo .tab { font-size: clamp(96px, 16vw, 220px); }
 .logo .studio { font-size: clamp(16px, 1.8vw, 22px); letter-spacing: .55em; padding-left: .55em; opacity: .9; }
 .portada .fila { position: absolute; left: var(--pad); right: var(--pad); top: 62%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: start; }
-.portada .fila .d { display: grid; gap: 4px; }
+.portada .fila .d { display: grid; gap: 4px; text-shadow: 0 0 9px rgba(0,0,0,.5), 0 0 2px rgba(0,0,0,.35); }
 .portada .fila .d b { font-weight: 400; font-size: 11px; letter-spacing: .1em; opacity: .7; }
 .portada .fila .d span { font-size: 13px; letter-spacing: .08em; }
 .portada .fila .lx { display: flex; gap: 12px; align-items: flex-start; }
@@ -284,7 +283,7 @@ header {
 .espera { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 120px var(--pad) 90px; overflow: hidden; }
 .espera video { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(28px) brightness(.45) saturate(1.1); transform: scale(1.05); }
 .espera::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(5,5,5,.6) 70%, var(--negro) 100%); }
-.espera .contenido { position: relative; width: min(100%, 980px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
+.espera .contenido { position: relative; z-index: 1; width: min(100%, 980px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
 .tablero { font-size: clamp(46px, 7vw, 104px); line-height: .92; letter-spacing: .03em; }
 .tablero .apagado { color: rgba(242, 239, 233, .1); }
 .espera .bajada-grande { margin-top: 26px; font-size: 15px; line-height: 1.6; max-width: 40ch; }
@@ -375,6 +374,7 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
 <main>
   <section class="portada" id="portada" aria-label="LNX Studio">
     <canvas class="ruido" aria-hidden="true"></canvas>
+    <canvas class="fuga" aria-hidden="true"></canvas>
     <div class="haz" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="regla" style="top:78px" aria-hidden="true"></div>
     <div class="sup">
@@ -560,8 +560,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
         ["onda", "Shutter and motor", "Real camera sound and a haptic tap on every step."],
         ["imagen", "Final image", "The developed scene, or just the frame as a PNG."]] } },
     { id: "grano", letra: "G", medio: "assets/grano.jpg",
-      des: { base: "assets/grano-base.jpg", ini: 85, es: "Grano", en: "Grain",
-             a: v => ({ grano: v, formato: 0, segun: 45, bloom: 18, vineta: 22 }) },
+      des: { base: "assets/grano-base.jpg", ini: 60, es: "Grano", en: "Grain",
+             a: v => ({ grano: v, formato: 0, croma: 0, bloom: 18, vineta: 22 }) },
       es: { titulo: "GRANO", bajada: "Película de verdad", datos: [
         ["pelicula", "16 · 35 · 120", "Tres formatos de película, con su tamaño de grano."],
         ["lupa", "A resolución real", "El grano se calcula al tamaño final: nunca se pixela."],
@@ -655,11 +655,23 @@ vec3 b=acc/ws;if(hr>0.)b=mix(b,texture(t,uv).rgb,texture(rv,uv).a);o=vec4(b,1);}
       altas: `uniform sampler2D t;void main(){o=vec4(max(texture(t,uv).rgb-.55,0.)*2.5,1);}`,
       gauss: `uniform sampler2D t;uniform vec2 dir;uniform float sig;
 void main(){vec3 a=vec3(0);float w=0.;for(int i=-16;i<=16;i++){float x=float(i)*sig*3./16.;float g=exp(-.5*x*x/(sig*sig));a+=texture(t,uv+dir*x).rgb*g;w+=g;}o=vec4(a/w,1);}`,
-      final: `uniform sampler2D t,halo,blo;uniform float hal,bloom,grano,segun,s,gmix,flare,vin,sua,lk,lrot,ltam,lforma;uniform vec3 hc,lc0,lc1;uniform vec2 fp,res,lp;
+      // Grano de película. No es ruido en una cuadrícula: se siembran haluros con distribución normal y se filtran con la
+      // forma redonda de la emulsión, a la resolución final. Cuatro capas: roja, verde, azul (más gruesa) y grumos.
+      siembra: `uniform float sem;
 uint hs(uint x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;return x;}
-float h1(vec2 p){ivec2 i=ivec2(floor(p));return float(hs(uint(i.x)*73856093u^uint(i.y)*19349663u)&1023u)/1023.;}
-float vq(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
-void main(){vec2 pp=uv*res;float R=max(res.x,res.y);vec3 c=texture(t,uv).rgb;
+float r1(uint k){return (float(hs(k)>>8)+.5)/16777216.;}
+vec2 bm(uint k){float r=sqrt(-2.*log(r1(k))),a=6.2831853*r1(k+0x9e3779b9u);return r*vec2(cos(a),sin(a));}
+void main(){uvec2 p=uvec2(gl_FragCoord.xy);uint k=hs(p.x+p.y*1024u+uint(sem)*1048576u);o=vec4(bm(k),bm(k^0x5bd1e995u));}`,
+      tamiz: `uniform sampler2D t;uniform vec2 dir;uniform vec4 sig;   // se repite sin costura y conserva la varianza
+void main(){ivec2 p=ivec2(gl_FragCoord.xy),d=ivec2(dir);vec4 a=vec4(0),w=vec4(0);
+for(int i=-14;i<=14;i++){float x=float(i);vec4 g=exp(-.5*x*x/(sig*sig));a+=texelFetch(t,(p+d*i)&1023,0)*g;w+=g*g;}o=a/sqrt(w);}`,
+      final: `uniform sampler2D t,halo,blo,g1,g2;uniform vec2 go;uniform float croma;uniform float hal,bloom,grano,segun,s,gmix,flare,vin,sua,lk,lrot,ltam,lforma;uniform vec3 hc,lc0,lc1;uniform vec2 fp,res,lp;
+void main(){vec2 pp=uv*res;float R=max(res.x,res.y);vec4 ga=vec4(0),gb=vec4(0);vec3 c;
+if(grano>0.){ivec2 q=ivec2(gl_FragCoord.xy+go);ga=texelFetch(g1,q&1023,0);gb=texelFetch(g2,(q.yx+ivec2(389,151))&1023,0);
+ // la imagen está hecha de grano: el detalle se apoya en él y pierde el filo digital
+ vec2 px=s/res,j=uv+vec2(ga.w,gb.w)*px*.30*grano;float b=.62*grano;
+ c=texture(t,j).rgb*.36+(texture(t,j+vec2(b,b*.4)*px).rgb+texture(t,j+vec2(-b*.4,b)*px).rgb+texture(t,j+vec2(-b,-b*.4)*px).rgb+texture(t,j+vec2(b*.4,-b)*px).rgb)*.16;}
+else c=texture(t,uv).rgb;
 if(hal>0.)c+=hc*luma(texture(halo,uv).rgb)*hal*2.2;
 if(bloom>0.)c+=texture(blo,uv).rgb*bloom*.55;
 if(lk>0.){vec2 d=pp-lp;float cs=cos(lrot),sn=sin(lrot);d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y);d.x/=mix(1.,3.2,lforma);
@@ -670,8 +682,11 @@ if(flare>0.){float d=distance(pp,fp),dy=abs(pp.y-fp.y),dx=abs(pp.x-fp.x);
  c+=flare*(fc*(exp(-pow(d/(R*.045),2.))*1.6+exp(-d/(R*.16))*.25)+vec3(.35,.6,1.)*exp(-dy/(R*.0035))*exp(-dx/(R*.5))*1.6+vec3(.3,.5,1.)*exp(-dy/(R*.02))*exp(-dx/(R*.35))*.25);}
 if(vin>0.){vec2 q=(uv-.5)*res/R*2.;c*=1.-vin*.85*smoothstep(.45,1.3,length(q));}
 if(sua>0.){vec3 e=max(c-.5,0.);c=min(c,vec3(.5))+e/(1.+e*sua*5.);}
-if(grano>0.){vec2 p=pp/max(s,1.25);float n=(mix(vq(p),vq(p/3.2+17.3),gmix)-.5)*2.;
- float L=pow(max(luma(c),1e-5),1./2.2),w=mix(1.,max(4.*L*(1.-L),0.)*1.15,segun),g=n*w*grano;c=c*(1.+g*1.6)+g*.03;}
+if(grano>0.){vec3 n=ga.rgb*(1.-gmix)+gb.rgb*gmix;n/=sqrt((1.-gmix)*(1.-gmix)+gmix*gmix);
+ n=mix(vec3(n.g),n,croma*.42);
+ // se suma en densidad, como en el negativo: pleno en medios tonos y sombras, casi nada en blancos y negro limpio
+ float L=pow(clamp(luma(c),1e-5,1.),1./2.2),w=mix(.8,pow(L,.45)*pow(1.-L,.75)*2.05,segun);
+ c*=exp2(n*w*grano*.42);}
 o=vec4(srgb(clamp(c,0.,1.)),1);}`
     };
     const HUE = h => { const f = n => { const k = (n + (((h % 360) + 360) % 360) / 30) % 12; return .5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0), f(8), f(4)]; };
@@ -712,7 +727,7 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       gl.useProgram(pr.p); gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.f : null);
       gl.viewport(0, 0, dst ? dst.w : cv.width, dst ? dst.h : cv.height);
       Object.entries(texs).forEach(([k, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(U(k), i); });
-      for (const k in uni) { const v = uni[k]; Array.isArray(v) ? (v.length === 2 ? gl.uniform2fv : gl.uniform3fv).call(gl, U(k), v) : gl.uniform1f(U(k), v); }
+      for (const k in uni) { const v = uni[k]; Array.isArray(v) ? (v.length === 2 ? gl.uniform2fv : v.length === 3 ? gl.uniform3fv : gl.uniform4fv).call(gl, U(k), v) : gl.uniform1f(U(k), v); }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     // pincel Revelar: los mismos trazos de la app, dibujados en una máscara
@@ -738,6 +753,15 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       if (!iniciar()) throw new Error("sin motor");
       return { w: im.naturalWidth, h: im.naturalHeight, t: tex(0, 0, im), m: trazos ? tex(0, 0, mascara(im.naturalWidth >> 2, im.naturalHeight >> 2, trazos)) : null };
     }
+    // placas de grano de 1024×1024 a tamaño real de píxel: fina y de grumos; solo se rehacen si cambia el tamaño del grano
+    let placas = null, ultimo = null;
+    function emulsion(s) {
+      if (placas && Math.abs(placas.s - s) < .02) return placas;
+      placas ??= { a: fbo(1024, 1024), b: fbo(1024, 1024), x: fbo(1024, 1024) };
+      const f = Math.max(.52, .46 * s), capas = (m, d, sem) => { const g = [1, .96, 1.28, 1.5].map(k => k * f * m);
+        pase("siembra", d, {}, { sem }); pase("tamiz", placas.x, { t: d.t }, { dir: [1, 0], sig: g }); pase("tamiz", d, { t: placas.x.t }, { dir: [0, 1], sig: g }); };
+      capas(1, placas.a, 1); capas(2.3, placas.b, 2); placas.s = s; return placas;
+    }
     /// Revela la foto a ow×oh (el grano se calcula a ese tamaño) y la copia al lienzo del panel.
     function revelar(f, a, ow, oh, destino) {
       if (roto) return false;
@@ -755,18 +779,26 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       const gauss = (x, y, sig) => { pase("gauss", y, { t: x }, { dir: [1 / y.w, 0], sig }); };
       if (hal > 0) { pase("altas", r.a1, { t: b }); const sg = diag * (.004 + .010 * hal) / 4; gauss(r.a1.t, r.a2, sg); pase("gauss", r.a1, { t: r.a2.t }, { dir: [0, 1 / r.a1.h], sig: sg }); }
       if (blo > 0) { const sg = diag * .012 / 4; gauss(b, r.b2, sg); pase("gauss", r.b1, { t: r.b2.t }, { dir: [0, 1 / r.b1.h], sig: sg }); }
+      const gs = Math.max(1, Math.max(ow, oh) / CELDAS[a.formato ?? 1]), em = a.grano > 0 ? emulsion(gs) : null;
       const l = a.leak || { k: 0, tono: 0, variacion: 0, forma: 0, tam: 1, giro: 0, x: 0, y: 0 }, fm = a.formato ?? 1;
-      pase("final", null, { t: b, halo: r.a1.t, blo: r.b1.t }, {
-        hal, bloom: blo, hc: HUE(12).map(x => .12 + .88 * x), grano: (a.grano || 0) / 100 * .45, segun: (a.segun ?? 60) / 100,
-        s: Math.max(1, Math.max(ow, oh) / CELDAS[fm]), gmix: MEZCLA[fm], flare: (a.flare || 0) / 100, fp: [(a.fx || 0) * ow, (1 - (a.fy || 0)) * oh], res: [ow, oh],
+      const fin = () => {
+      if (cv.width !== ow || cv.height !== oh) { cv.width = ow; cv.height = oh; }
+      pase("final", null, { t: b, halo: r.a1.t, blo: r.b1.t, ...(em && { g1: em.a.t, g2: em.b.t }) }, {
+        go: [Math.floor(Math.random() * 1024), Math.floor(Math.random() * 1024)], croma: a.croma ?? 1,
+        hal, bloom: blo, hc: HUE(12).map(x => .12 + .88 * x), grano: (a.grano || 0) / 100, segun: (a.segun ?? 100) / 100,
+        s: gs, gmix: MEZCLA[fm], flare: (a.flare || 0) / 100, fp: [(a.fx || 0) * ow, (1 - (a.fy || 0)) * oh], res: [ow, oh],
         vin: (a.vineta || 0) / 100, sua: (a.suaves || 0) / 100,
         lk: l.k / 100, lc0: HUE(l.tono), lc1: HUE(l.tono + l.variacion * .9), lp: [l.x * ow, (1 - l.y) * oh], lrot: -l.giro * PI / 180, ltam: l.tam / 100, lforma: l.forma / 100
       });
       if (destino.width !== ow || destino.height !== oh) { destino.width = ow; destino.height = oh; }
       destino.getContext("2d").drawImage(cv, 0, 0);
+      };
+      fin(); ultimo = a.grano > 0 ? { fin, destino } : null;
       return true;
     }
-    return { cargar, revelar, get roto() { return roto; } };
+    /// El siguiente cuadro de película: la misma foto con otro grano. Solo repite el último pase.
+    function cuadroNuevo(destino) { if (roto || !ultimo || ultimo.destino !== destino) return false; ultimo.fin(); return true; }
+    return { cargar, revelar, cuadroNuevo, get roto() { return roto; } };
   })();
 
   // ---------- idioma ----------
@@ -915,6 +947,18 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       if (Motor.revelar(f, d.a(d.v ?? d.ini), Math.round(f.w * k), Math.round(f.h * k), lienzo)) lienzo.classList.add("listo");
     });
   }
+  // grano vivo: 24 cuadros por segundo, solo en la tarjeta abierta y a la vista; si el equipo no llega, se queda quieto
+  let aLaVista = false, tGrano = 0, tRaf = 0, lentos = 0, grabando = 0;
+  new IntersectionObserver(e => { aLaVista = e[0].isIntersecting; if (aLaVista) correr(); }, { threshold: .15 }).observe(paneles);
+  function correr() { if (!grabando && !reducido && lentos < 30) { tRaf = 0; grabando = requestAnimationFrame(pelicula); } }
+  function pelicula(t) {
+    grabando = 0; if (!aLaVista || document.hidden) return;
+    if (tRaf) lentos = Math.max(0, lentos + (t - tRaf > 55 ? 1 : -.5)); tRaf = t;
+    if (lentos >= 30) return;
+    if (t - tGrano > 40 && actual()) { tGrano = t; Motor.cuadroNuevo(lista[activo].querySelector("canvas.medio")); }
+    grabando = requestAnimationFrame(pelicula);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) correr(); });
   function poner(v) { const d = actual(); if (!d) return; d.v = v; rotularDes(); dibujarDes(); if (marco.classList.contains("tocando")) { paso(Math.round(v)); animarCinta(); } }
 
   // lectura con imán, igual que en la app: un resorte lleva cada número a su muesca y se pasa un poco antes de asentarse
@@ -1100,21 +1144,117 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
   function pintarInf() { $("#inf").innerHTML = T[lang].inf.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join(""); }
   if (!reducido) setInterval(() => { giro++; pintarFila(true); }, 1600);
 
-  // grano vivo de la portada (12 cuadros por segundo, como en la app)
-  const lienzo = $(".portada canvas.ruido"), ctx = lienzo.getContext("2d");
-  const ruido = document.createElement("canvas"); ruido.width = ruido.height = 256;
-  const rctx = ruido.getContext("2d"), img = rctx.createImageData(256, 256);
-  for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
-  rctx.putImageData(img, 0, 0);
-  function medir() { lienzo.width = lienzo.clientWidth; lienzo.height = lienzo.clientHeight; }
+  // grano vivo de la portada: la misma emulsión del motor (haluros con forma, sin cuadrícula), a tamaño real de píxel y 24 cuadros por segundo
+  const lienzo = $(".portada canvas.ruido"), ctx = lienzo.getContext("2d"), PX = Math.min(devicePixelRatio || 1, 2);
+  function placa(N, sig, pinta) {   // ruido normal filtrado, sin costura
+    let a = new Float32Array(N * N), b = new Float32Array(N * N);
+    for (let i = 0; i < a.length; i++) a[i] = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2831853 * Math.random());
+    const R = Math.ceil(sig * 3), k = []; let w = 0; for (let j = -R; j <= R; j++) { const g = Math.exp(-.5 * j * j / (sig * sig)); k.push(g); w += g * g; } w = Math.sqrt(w);
+    for (const [dx, dy] of [[1, 0], [0, 1]]) {
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let v = 0; for (let j = -R; j <= R; j++) v += a[((y + dy * j + N) % N) * N + (x + dx * j + N) % N] * k[j + R]; b[y * N + x] = v / w; }
+      [a, b] = [b, a];
+    }
+    const c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N);
+    for (let i = 0; i < a.length; i++) pinta(im.data, i * 4, a[i]);
+    x.putImageData(im, 0, 0); return c;
+  }
+  const ruido = placa(512, .5 * PX, (d, i, v) => { d[i] = d[i + 1] = d[i + 2] = 128 + v * 27; d[i + 3] = 255; });
+  placa(512, .5 * PX, (d, i, v) => { d[i] = d[i + 1] = d[i + 2] = v > 0 ? 255 : 0; d[i + 3] = Math.min(40, Math.abs(v) * (v > 0 ? 4 : 13)); }).toBlob(b => {
+    const r = document.documentElement.style; r.setProperty("--emulsion", `url(${URL.createObjectURL(b)})`); r.setProperty("--emulsion-t", 512 / PX + "px"); });
+  function medir() { lienzo.width = lienzo.clientWidth * PX; lienzo.height = lienzo.clientHeight * PX; }
   medir(); addEventListener("resize", medir);
-  let ultimo = 0;
+  // ---------- la fuga: la luz detrás de LNX persigue al cursor y deja estela; el grano se suma al final, en densidad ----------
+  const conFuga = (() => {
+    const zona = $("#portada"), c = $(".portada canvas.fuga");
+    let gl; try { gl = c.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" }); } catch (e) {}
+    if (!gl || !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) return false;
+    const cab = "#version 300 es\nprecision highp float;out vec4 o;\n", prog = {};
+    const FS = {
+      // estela en baja resolución: x = luz caliente (se apaga pronto), y = fuga (dura más y se extiende)
+      estela: `uniform sampler2D t;uniform vec2 sz,a,b,ra;uniform float q1,q2,dep,tm;
+void main(){vec2 p=gl_FragCoord.xy,u=p/sz;vec2 k=p/min(sz.x,sz.y)*6.2832;   // un aire lento la ondula, como humo frente a la luz
+u+=vec2(sin(k.y*1.3+tm*.7)+.6*sin(k.y*2.9-k.x*.8-tm*.5),cos(k.x*1.1-tm*.6)+.6*cos(k.x*2.3+k.y*.9+tm*.8))*.42/sz;vec2 x=vec2(1.1,0)/sz,y=vec2(0,1.1)/sz;vec4 m=texture(t,u),n=(texture(t,u+x)+texture(t,u-x)+texture(t,u+y)+texture(t,u-y))*.25;
+vec2 ab=b-a,d=p-a;float h=clamp(dot(d,ab)/max(dot(ab,ab),1e-4),0.,1.);d=(d-ab*h)/ra;float g=exp(-dot(d,d));
+o=vec4(mix(m.x,n.x,.5)*q1+g*dep,mix(m.y,n.y,.85)*q2+g*dep*.55,0,1);}`,
+      luz: `uniform sampler2D est,g;uniform vec2 R,m;uniform ivec2 go;uniform float px,suelta,tm,k;
+vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+float el(vec2 d,vec2 r,float e){return exp(-pow(length(d/r),e));}
+void main(){vec2 p=vec2(gl_FragCoord.x/px,R.y-gl_FragCoord.y/px),d=p-m;float y=p.y/R.y;
+vec3 c=lin(vec3(y<.45?mix(.44,.169,y/.45):mix(.169,.039,(y-.45)/.55)));
+float W=max(R.x,R.y*.62),s=suelta,br=1.+.05*sin(tm*.9);
+float f=el(d,vec2(mix(.40,.19,s)*W*br,mix(.085,.062,s)*R.y),2.3)*mix(.26,.17,s)+el(d,vec2(mix(.25,.15,s)*W,mix(.15,.15,s)*R.y),1.7)*mix(.16,.12,s)
+ +exp(-abs(d.y+2.)/2.6)*exp(-pow(abs(d.x-20.*sin(tm*.7))/(.33*W),2.6))*.07+exp(-abs(d.y-.034*R.y)/4.)*exp(-pow(abs(d.x+26.*sin(tm*.55))/(.27*W),2.6))*.035;
+vec2 e=texture(est,gl_FragCoord.xy/(R*px)).xy;
+c+=vec3(1.,.97,.93)*f+vec3(1.,.9,.76)*e.x*.20;
+float q=clamp(e.y,0.,1.4);c+=mix(vec3(.62,.07,.02),vec3(1.,.50,.17),smoothstep(.05,.75,q))*q*.30;   // al enfriarse pasa de ámbar a rojo, como una fuga de luz
+c=c/(1.+max(max(c.r,c.g),c.b)*.28);
+float n=(texelFetch(g,(ivec2(gl_FragCoord.xy*k)+go)&511,0).r-.50196)*255./27.,L=pow(clamp(dot(c,vec3(.2126,.7152,.0722)),1e-5,1.),1./2.2);
+c*=exp2(n*(.10+pow(L,.45)*pow(1.-L,.75)*.62)*.46);o=vec4(srgb(clamp(c,0.,1.)),1);}` };
+    try {
+      const sh = (t, f) => { const x = gl.createShader(t); gl.shaderSource(x, f); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+      for (const n in FS) { const q = gl.createProgram(); gl.attachShader(q, sh(gl.VERTEX_SHADER, "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}")); gl.attachShader(q, sh(gl.FRAGMENT_SHADER, cab + FS[n]));
+        gl.bindAttribLocation(q, 0, "p"); gl.linkProgram(q); if (!gl.getProgramParameter(q, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(q)); prog[n] = q; }
+    } catch (e) { console.warn(e); return false; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const par = f => { for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); };
+    const tg = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tg); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ruido); par(gl.NEAREST);
+    let W = 0, H = 0, px = PX, sw = 0, sh2 = 0, A = null, B = null;
+    function medirFuga() {
+      W = zona.clientWidth; H = zona.clientHeight; c.width = Math.round(W * px); c.height = Math.round(H * px);
+      const a = Math.max(60, Math.round(W / 6)), b = Math.max(60, Math.round(H / 6)); if (a === sw && b === sh2) return; sw = a; sh2 = b;
+      for (const x of [A, B]) if (x) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); }
+      [A, B] = [0, 1].map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, sw, sh2, 0, gl.RGBA, gl.HALF_FLOAT, null); par(gl.LINEAR);
+        const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f }; });
+    }
+    const pone = (q, n, v) => { const l = gl.getUniformLocation(q, n); Array.isArray(v) ? gl.uniform2f(l, v[0], v[1]) : gl.uniform1f(l, v); };
+    // la luz va detrás del cursor con un resorte: llega tarde y se pasa un poco; si el cursor se queda quieto, vuelve a LNX
+    const casa = () => [W * .5, H * .52];
+    let x = null, vx = 0, vy = 0, suelta = 0, meta = null, tMueve = -1e9, tAnt = 0, tGr = 0, go = [0, 0], flojos = 0, pedido = 0;
+    const ir = e => { const r = zona.getBoundingClientRect(); meta = [e.clientX - r.left, e.clientY - r.top]; tMueve = performance.now(); };
+    if (!reducido) { zona.addEventListener("pointermove", ir); zona.addEventListener("pointerdown", ir); zona.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tMueve = -1e9; }); }
+    const dedo = matchMedia("(hover: none)").matches;
+    function cuadroFuga(t) {
+      pedido = 0; if (document.hidden || zona.getBoundingClientRect().bottom <= 0) { tAnt = 0; return; }
+      pedido = requestAnimationFrame(cuadroFuga);
+      if (tAnt && t - tAnt < 12) return;   // en pantallas de 120 Hz basta con 60
+      const dt = tAnt ? Math.min(.05, (t - tAnt) / 1000) : 1 / 60; if (tAnt) flojos = Math.max(0, flojos + (t - tAnt > 28 ? 1 : -.5)); tAnt = t;
+      if (flojos > 45 && px > 1) { px = 1; flojos = 0; medirFuga(); }
+      const sigue = meta && t - tMueve < 4000, h = casa(), q = t / 1000;
+      const vaiven = dedo ? [W * .24 * Math.sin(q * .55), H * .09 * Math.sin(q * .83)] : [W * .012 * Math.sin(q * .4), 0];
+      const o = sigue ? meta : [h[0] + vaiven[0], h[1] + vaiven[1]], w = sigue ? 7.5 : 2.4, z = .82;
+      if (!x) x = [...o]; const a = [...x];
+      vx += (w * w * (o[0] - x[0]) - 2 * z * w * vx) * dt; vy += (w * w * (o[1] - x[1]) - 2 * z * w * vy) * dt; x[0] += vx * dt; x[1] += vy * dt;
+      suelta += ((sigue ? 1 : 0) - suelta) * (1 - Math.exp(-dt / (sigue ? .35 : .9)));
+      const v = Math.hypot(vx, vy), e = sw / W, f = sh2 / H;
+      let g = prog.estela; gl.useProgram(g); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, sw, sh2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t);
+      pone(g, "sz", [sw, sh2]); pone(g, "a", [a[0] * e, (H - a[1]) * f]); pone(g, "b", [x[0] * e, (H - x[1]) * f]); pone(g, "ra", [Math.max(W * .05, 46) * e, Math.max(H * .035, 26) * f]);
+      pone(g, "q1", Math.exp(-dt / .34)); pone(g, "q2", Math.exp(-dt / 1.25)); pone(g, "tm", t / 1000); pone(g, "dep", dt * 6 * Math.min(1, v / 520)); gl.drawArrays(gl.TRIANGLES, 0, 3); [A, B] = [B, A];
+      pintaFuga(t);
+    }
+    function pintaFuga(t) {
+      if (t - tGr > 40) { tGr = t; go = [Math.random() * 512 | 0, Math.random() * 512 | 0]; }
+      const g = prog.luz; gl.useProgram(g); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tg);
+      gl.uniform1i(gl.getUniformLocation(g, "est"), 0); gl.uniform1i(gl.getUniformLocation(g, "g"), 1); gl.uniform2i(gl.getUniformLocation(g, "go"), go[0], go[1]);
+      pone(g, "R", [W, H]); pone(g, "m", x || casa()); pone(g, "px", px); pone(g, "k", PX / px); pone(g, "suelta", suelta); pone(g, "tm", reducido ? 0 : t / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    const seguir = () => { if (reducido) { x = null; pintaFuga(1e3); } else if (!pedido) { tAnt = 0; pedido = requestAnimationFrame(cuadroFuga); } };
+    medirFuga(); zona.classList.add("con-fuga"); seguir();
+    new ResizeObserver(() => { if (zona.clientWidth !== W || zona.clientHeight !== H) { medirFuga(); if (reducido) seguir(); } }).observe(zona);
+    new IntersectionObserver(e => { if (e[0].isIntersecting) seguir(); }).observe(zona); document.addEventListener("visibilitychange", () => { if (!document.hidden) seguir(); });
+    c.addEventListener("webglcontextlost", () => zona.classList.remove("con-fuga"));
+    return true;
+  })();
+  const trama = ctx.createPattern(ruido, "repeat");
+  let ultimo = -99;
   (function grano(t) {
-    if (t - ultimo > 83 && lienzo.getBoundingClientRect().bottom > 0) {
+    if (conFuga) return;
+    if (t - ultimo > 40 && lienzo.getBoundingClientRect().bottom > 0) {
       ultimo = t;
-      const ox = Math.random() * 256, oy = Math.random() * 256;
+      const ox = Math.random() * 512 | 0, oy = Math.random() * 512 | 0;
       ctx.save(); ctx.translate(-ox, -oy);
-      ctx.fillStyle = ctx.createPattern(ruido, "repeat"); ctx.fillRect(0, 0, lienzo.width + 256, lienzo.height + 256);
+      ctx.fillStyle = trama; ctx.fillRect(0, 0, lienzo.width + 512, lienzo.height + 512);
       ctx.restore();
     }
     if (!reducido) requestAnimationFrame(grano);
