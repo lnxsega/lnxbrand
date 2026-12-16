@@ -301,10 +301,17 @@ header {
 .opcion input:checked::after { content: ""; width: 8px; height: 4px; border: solid var(--negro); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
 .enviar {
   width: 100%; height: 54px; margin-top: 22px; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--tinta); color: var(--negro); font: 800 17px "Doto", monospace; letter-spacing: .12em; transition: transform .2s, opacity .3s;
+  background: var(--tinta); color: var(--negro); font: 800 17px "Doto", monospace; letter-spacing: .12em; transition: transform .2s, opacity .3s, background .35s, color .35s, box-shadow .35s;
 }
 .enviar:hover { transform: translateY(-1px); }
 .enviar[disabled] { opacity: .5; cursor: default; transform: none; }
+/* apagado hasta marcar «he leído»: sigue recibiendo el toque para decir qué falta */
+.enviar[aria-disabled="true"] { background: rgba(242, 239, 233, .07); color: rgba(242, 239, 233, .5); box-shadow: inset 0 0 0 1px rgba(242, 239, 233, .22); cursor: default; transform: none; }
+.resumen { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(242, 239, 233, .14); display: grid; gap: 7px; font-size: 12px; line-height: 1.5; }
+.resumen div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; }
+.resumen dt { font: 800 12px/1.5 "Doto", monospace; letter-spacing: .06em; }
+.opcion input:focus-visible, .enviar:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.opcion.falta input { border-color: #ff9b7a; box-shadow: 0 0 0 3px rgba(255, 155, 122, .25); }
 .legal { margin-top: 14px; font-size: 10.5px; line-height: 1.55; }
 .legal a { text-underline-offset: 2px; }
 .error { color: #ff9b7a; font-size: 12px; margin-top: 10px; min-height: 1em; }
@@ -439,13 +446,19 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
             <input type="checkbox" name="fields[beta]" value="si" id="beta">
             <span data-i18n="beta">Quiero probar la beta en enero (TestFlight, iPhone).</span>
           </label>
+          <dl class="resumen">
+            <div><dt data-i18n="r-guarda-t">GUARDAMOS</dt><dd class="tenue" data-i18n="r-guarda">Tu correo, el idioma y si quieres la beta.</dd></div>
+            <div><dt data-i18n="r-para-t">PARA</dt><dd class="tenue" data-i18n="r-para">Avisarte de la beta, la preventa, el lanzamiento y la foto de la semana.</dd></div>
+            <div><dt data-i18n="r-donde-t">DÓNDE</dt><dd class="tenue" data-i18n="r-donde">En Kit (EE. UU.), el servicio que envía los correos. No los vendemos.</dd></div>
+            <div><dt data-i18n="r-baja-t">BAJA</dt><dd class="tenue" data-i18n="r-baja">Con un clic, en cualquier correo.</dd></div>
+          </dl>
           <label class="opcion">
             <input type="checkbox" id="acepto" required>
-            <span data-i18n-html="acepto">Acepto recibir correos de LNX Studio y la <a href="privacidad.html">política de privacidad</a>.</span>
+            <span data-i18n-html="acepto">He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto recibir correos de LNX Studio.</span>
           </label>
-          <button class="enviar" id="enviar" type="submit" data-i18n="anotarme">ANOTARME</button>
+          <button class="enviar" id="enviar" type="submit" aria-disabled="true" data-i18n="anotarme">ANOTARME</button>
           <p class="error" id="error" role="alert"></p>
-          <p class="legal tenue" data-i18n="legal">Pocos correos, solo cuando haya algo que mostrar. Te das de baja con un clic.</p>
+          <p class="legal tenue" data-i18n="legal">Pocos correos, solo cuando haya algo que mostrar.</p>
         </form>
         <div class="hecho" role="status">
           <p class="doto" data-i18n="hecho-t">ESTÁS EN LA LISTA</p>
@@ -475,11 +488,11 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
       desliza: "Desliza", siguiente: "Siguiente", "espera-pre": "Lista de espera · beta en enero", "espera-1": "LLEGA", "espera-2": "EN 2027",
       "espera-txt": "Anótate y te avisamos primero: la invitación a la beta, el día en que puedas reservarla en la App Store y la foto de la semana elegida de la comunidad.",
       correo: "Tu correo", beta: "Quiero probar la beta en enero (TestFlight, iPhone).",
-      acepto: 'Acepto recibir correos de LNX Studio y la <a href="privacidad.html">política de privacidad</a>.',
-      anotarme: "ANOTARME", legal: "Pocos correos, solo cuando haya algo que mostrar. Te das de baja con un clic.",
+      acepto: 'He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto recibir correos de LNX Studio.',
+      anotarme: "ANOTARME", legal: "Pocos correos, solo cuando haya algo que mostrar.", "r-guarda-t": "GUARDAMOS", "r-guarda": "Tu correo, el idioma y si quieres la beta.", "r-para-t": "PARA", "r-para": "Avisarte de la beta, la preventa, el lanzamiento y la foto de la semana.", "r-donde-t": "DÓNDE", "r-donde": "En Kit (EE. UU.), el servicio que envía los correos. No los vendemos.", "r-baja-t": "BAJA", "r-baja": "Con un clic, en cualquier correo.",
       "hecho-t": "ESTÁS EN LA LISTA", "hecho-p": "Revisa tu correo y confirma tu suscripción: sin ese clic no podemos escribirte.",
       "pie-1": "LNX Studio · un producto LNX · hecho en Ecuador", privacidad: "Privacidad",
-      errCorreo: "Escribe un correo válido.", errAcepto: "Marca la casilla para aceptar los correos y la política.", enviando: "ENVIANDO…",
+      errCorreo: "Escribe un correo válido.", errAcepto: "Marca la casilla de leído para activar el registro.", enviando: "ENVIANDO…",
       tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "HEIF 10 BITS", "TIFF 16", "4K", "300 PPP", "GRANO A RESOLUCIÓN REAL", "LNX STUDIO ▸ 2027"]
     },
     en: {
@@ -491,11 +504,11 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
       desliza: "Scroll", siguiente: "Next", "espera-pre": "Waitlist · beta in January", "espera-1": "COMING", "espera-2": "IN 2027",
       "espera-txt": "Sign up and be the first to know: your beta invite, the day you can pre-order it on the App Store, and the community photo of the week.",
       correo: "Your email", beta: "I want to try the beta in January (TestFlight, iPhone).",
-      acepto: 'I agree to receive emails from LNX Studio and to the <a href="privacidad.html">privacy policy</a>.',
-      anotarme: "SIGN ME UP", legal: "Few emails, only when there's something to show. Unsubscribe in one click.",
+      acepto: 'I have read the <a href="privacidad.html" target="_blank" rel="noopener">privacy policy</a> and agree to receive emails from LNX Studio.',
+      anotarme: "SIGN ME UP", legal: "Few emails, only when there's something to show.", "r-guarda-t": "WE KEEP", "r-guarda": "Your email, your language and whether you want the beta.", "r-para-t": "TO", "r-para": "Tell you about the beta, pre-order, launch and photo of the week.", "r-donde-t": "WHERE", "r-donde": "In Kit (USA), the service that sends the emails. We never sell them.", "r-baja-t": "LEAVE", "r-baja": "In one click, from any email.",
       "hecho-t": "YOU'RE ON THE LIST", "hecho-p": "Check your inbox and confirm your subscription — without that click we can't write to you.",
       "pie-1": "LNX Studio · an LNX product · made in Ecuador", privacidad: "Privacy",
-      errCorreo: "Please enter a valid email.", errAcepto: "Tick the box to accept the emails and the policy.", enviando: "SENDING…",
+      errCorreo: "Please enter a valid email.", errAcepto: "Tick the box above to enable sign-up.", enviando: "SENDING…",
       tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "10-BIT HEIF", "16-BIT TIFF", "4K", "300 PPI", "GRAIN AT TRUE RESOLUTION", "LNX STUDIO ▸ 2027"]
     }
   };
@@ -1016,11 +1029,15 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
   // ---------- formulario (Kit) ----------
   const form = $("#formulario"), boton = $("#enviar"), error = $("#error"), tarjeta = $("#tarjeta");
   let enviado = false;
+  // el botón se enciende al marcar «he leído»
+  const acepto = $("#acepto"), filaAcepto = acepto.closest(".opcion");
+  const activar = () => { boton.setAttribute("aria-disabled", String(!acepto.checked)); if (acepto.checked) { filaAcepto.classList.remove("falta"); error.textContent = ""; } };
+  acepto.addEventListener("change", activar); addEventListener("pageshow", activar); activar();
   form.addEventListener("submit", e => {
     const correo = $("#correo").value.trim();
     error.textContent = "";
+    if (!acepto.checked) { e.preventDefault(); error.textContent = T[lang].errAcepto; filaAcepto.classList.add("falta"); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { e.preventDefault(); error.textContent = T[lang].errCorreo; $("#correo").focus(); return; }
-    if (!$("#acepto").checked) { e.preventDefault(); error.textContent = T[lang].errAcepto; return; }
     enviado = true; boton.disabled = true; boton.textContent = T[lang].enviando;
     // la respuesta de Kit carga en el iframe oculto; si tarda, igual mostramos el aviso
     setTimeout(() => { if (enviado) listo(); }, 4000);
