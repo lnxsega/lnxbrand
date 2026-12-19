@@ -482,7 +482,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
     es: {
       sup: "LNX Studio — laboratorio de grano, luz y blur", cargando: "Cargando laboratorio", tablero: "ANÓTATE", tableroPie: "Lista de espera · beta en enero",
       rueda: [["GRANO", "A RESOLUCIÓN REAL"], ["INSTANT", "REVELA Y COMPARTE"], ["LUZ", "HDR DE VERDAD"], ["EXPORTA", "HEIF 10 BITS · TIFF 16"],
-              ["VIDEO", "1080 × 1920 CON SONIDO"], ["IMPRIME", "300 PPP · A4 · A3"], ["LUTS", "POCAS Y CINEMATOGRÁFICAS"], ["BLUR", "MOVIMIENTO · GIRO · ZOOM"], ["ESCRIBE", "MARCADOR NEGRO GRUESO"]],
+              ["VIDEO", "1080 × 1920 CON SONIDO"], ["IMPRIME", "300 PPP · A4 · A3"], ["LUTS", "POCAS Y CINEMATOGRÁFICAS"], ["BLUR", "MOVIMIENTO · GIRO · ZOOM"], ["ESCRIBE", "MARCADOR NEGRO GRUESO"],
+              ["B&N", "INFRA · NOIR · SELENIO"], ["PRISMA", "HACES IRIDISCENTES"], ["ASTRO", "EL CIELO SIN LA CIUDAD"], ["RECETA", "COMPARTE TU LOOK"]],
       inf: [["REVELAR", "001 · INSTANT"], ["FORMATOS", "16 / 35 / 120"], ["SIN", "MIL FILTROS"], ["HECHO EN", "ECUADOR"]],
       cta: "Lista de espera", cta2: "Lista de espera →",
       desliza: "Desliza", siguiente: "Siguiente", "espera-pre": "Lista de espera · beta en enero", "espera-1": "LLEGA", "espera-2": "EN 2027",
@@ -493,12 +494,13 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
       "hecho-t": "ESTÁS EN LA LISTA", "hecho-p": "Revisa tu correo y confirma tu suscripción: sin ese clic no podemos escribirte.",
       "pie-1": "LNX Studio · un producto LNX · hecho en Ecuador", privacidad: "Privacidad",
       errCorreo: "Escribe un correo válido.", errAcepto: "Marca la casilla de leído para activar el registro.", enviando: "ENVIANDO…",
-      tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "HEIF 10 BITS", "TIFF 16", "4K", "300 PPP", "GRANO A RESOLUCIÓN REAL", "LNX STUDIO ▸ 2027"]
+      tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "B&N", "PRISMA", "ASTRO", "HEIF 10 BITS", "TIFF 16", "4K", "300 PPP", "GRANO A RESOLUCIÓN REAL", "LNX STUDIO ▸ 2027"]
     },
     en: {
       sup: "LNX Studio — a lab for grain, light and blur", cargando: "Loading lab", tablero: "SIGN UP", tableroPie: "Waitlist · beta in January",
       rueda: [["GRAIN", "AT TRUE RESOLUTION"], ["INSTANT", "DEVELOP AND SHARE"], ["LIGHT", "REAL HDR"], ["EXPORT", "10-BIT HEIF · 16-BIT TIFF"],
-              ["VIDEO", "1080 × 1920 WITH SOUND"], ["PRINT", "300 PPI · A4 · A3"], ["LUTS", "FEW AND CINEMATIC"], ["BLUR", "MOTION · SPIN · ZOOM"], ["WRITE", "THICK BLACK MARKER"]],
+              ["VIDEO", "1080 × 1920 WITH SOUND"], ["PRINT", "300 PPI · A4 · A3"], ["LUTS", "FEW AND CINEMATIC"], ["BLUR", "MOTION · SPIN · ZOOM"], ["WRITE", "THICK BLACK MARKER"],
+              ["B&W", "INFRARED · NOIR · SELENIUM"], ["PRISM", "IRIDESCENT RAYS"], ["ASTRO", "THE SKY WITHOUT THE CITY"], ["RECIPE", "SHARE YOUR LOOK"]],
       inf: [["DEVELOP", "001 · INSTANT"], ["FORMATS", "16 / 35 / 120"], ["NOT", "A THOUSAND FILTERS"], ["MADE IN", "ECUADOR"]],
       cta: "Waitlist", cta2: "Waitlist →",
       desliza: "Scroll", siguiente: "Next", "espera-pre": "Waitlist · beta in January", "espera-1": "COMING", "espera-2": "IN 2027",
@@ -509,7 +511,7 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
       "hecho-t": "YOU'RE ON THE LIST", "hecho-p": "Check your inbox and confirm your subscription — without that click we can't write to you.",
       "pie-1": "LNX Studio · an LNX product · made in Ecuador", privacidad: "Privacy",
       errCorreo: "Please enter a valid email.", errAcepto: "Tick the box above to enable sign-up.", enviando: "SENDING…",
-      tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "10-BIT HEIF", "16-BIT TIFF", "4K", "300 PPI", "GRAIN AT TRUE RESOLUTION", "LNX STUDIO ▸ 2027"]
+      tira: ["16 MM", "35 MM", "120", "HALATION", "BLOOM", "LEAKS", "FLARE", "HDR", "B&W", "PRISM", "ASTRO", "10-BIT HEIF", "16-BIT TIFF", "4K", "300 PPI", "GRAIN AT TRUE RESOLUTION", "LNX STUDIO ▸ 2027"]
     }
   };
 
@@ -536,6 +538,9 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
     pincel: '<path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 20l2-2"/>',
     doble: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
     estela: '<circle cx="17" cy="12" r="3"/><path d="M3 10h8M5 12h7M3 14h8" opacity=".7"/>',
+    estrella: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/>',
+    prisma: '<path d="M10 4L3 19h14z"/><path d="M13.5 11.5L22 8M14.5 13.5L22 13M15.5 15.5L22 18"/>',
+    luna: '<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',
     iman: '<path d="M6 4v8a6 6 0 0012 0V4"/><path d="M6 8h4M14 8h4"/>',
     copo: '<path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/>',
     calendario: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>'
@@ -612,7 +617,58 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14
         ["doble", "Double exposure", "Film or silhouette mode, with a second photo."],
         ["giro", "Trails", "Motion leaves a trace, like a long exposure."],
         ["iman", "Fine control", "Sliders snap to zero, with a tap on every step."],
-        ["lupa", "Canvas zoom", "Pinch in for the details."]] } }
+        ["lupa", "Canvas zoom", "Pinch in for the details."]] } },
+    { id: "bn", letra: "BN", medio: "assets/bn.jpg",
+      des: { base: "assets/bn-base.jpg", efecto: "assets/bn.jpg", ini: 100, es: "Blanco y negro", en: "Black & white",
+             a: v => ({ mezcla: v, grano: 40, croma: 0, vineta: 14 }) },
+      es: { titulo: "B&N", bajada: "Película de plata", datos: [
+        ["pelicula", "Cinco películas", "Reportaje, retrato, dura, infrarroja y noir."],
+        ["lut", "Filtros de color", "Amarillo, naranja, rojo o verde: decides qué colores salen claros."],
+        ["hoja", "Papel", "Neutro, cálido, frío o selenio, como en el cuarto oscuro."],
+        ["halo", "Solarizado", "Las luces se invierten, como en el cuarto oscuro con la luz encendida."],
+        ["sol", "Luz en color", "Leaks, prisma y flare en color sobre la base en blanco y negro."],
+        ["puntos", "Grano de plata", "El grano pasa a monocromo, como el negativo de verdad."]] },
+      en: { titulo: "B&W", bajada: "Silver film", datos: [
+        ["pelicula", "Five films", "Reportage, portrait, hard, infrared and noir."],
+        ["lut", "Color filters", "Yellow, orange, red or green: you choose which colors come out light."],
+        ["hoja", "Paper", "Neutral, warm, cool or selenium, like in the darkroom."],
+        ["halo", "Solarization", "Highlights flip, like switching the darkroom light on."],
+        ["sol", "Light in color", "Leaks, prism and flare in color over the black & white base."],
+        ["puntos", "Silver grain", "Grain turns monochrome, like a real negative."]] } },
+    { id: "prisma", letra: "P", medio: "assets/prisma.jpg",
+      des: { base: "assets/prisma-base.jpg", efecto: "assets/prisma.jpg", ini: 80, es: "Prisma", en: "Prism",
+             a: v => ({ mezcla: v, grano: 32, vineta: 10 }) },
+      es: { titulo: "PRISMA", bajada: "La luz partida en arcoíris", datos: [
+        ["prisma", "Nace de tu foto", "Los haces salen de la luz que ya tiene la imagen."],
+        ["destello", "Haces y desvío", "Rayos iridiscentes, o un prisma frente al lente."],
+        ["pincel", "Pincel de prisma", "Rápido estira la luz; lento la concentra."],
+        ["sol", "Mantén y se abre", "Con el dedo quieto, el arcoíris se abre y lo sientes vibrar."],
+        ["giro", "Dos capas", "Mueve, gira y alarga cada prisma."],
+        ["hdr", "HDR", "El arcoíris brilla de verdad en pantallas XDR."]] },
+      en: { titulo: "PRISM", bajada: "Light split into a rainbow", datos: [
+        ["prisma", "Born from your photo", "The beams come from the light already in the image."],
+        ["destello", "Rays and shift", "Iridescent rays, or a prism held in front of the lens."],
+        ["pincel", "Prism brush", "Fast stretches the light; slow concentrates it."],
+        ["sol", "Hold and it opens", "Keep your finger still and the rainbow opens, with a haptic tap."],
+        ["giro", "Two layers", "Move, turn and stretch each prism."],
+        ["hdr", "HDR", "The rainbow truly shines on XDR displays."]] } },
+    { id: "astro", letra: "A", medio: "assets/astro.jpg",
+      des: { base: "assets/astro-base.jpg", efecto: "assets/astro.jpg", ini: 100, es: "Astro", en: "Astro",
+             a: v => ({ mezcla: v, grano: 26 }) },
+      es: { titulo: "ASTRO", bajada: "El cielo sin la ciudad", datos: [
+        ["estrella", "Estrellas aparte", "Separa las estrellas del cielo y trata cada parte."],
+        ["luna", "Cielo neutro", "Quita el naranja de la ciudad sin apagar las estrellas."],
+        ["sol", "Estirar estrellas", "Aparecen las débiles; el fondo se queda oscuro."],
+        ["destello", "Destellos", "Picos en cruz en las estrellas brillantes."],
+        ["doble", "Nubes", "Oscurece o aclara las nubes iluminadas."],
+        ["puntos", "Ruido del cielo", "Fondo limpio, con grano de película encima."]] },
+      en: { titulo: "ASTRO", bajada: "The sky without the city", datos: [
+        ["estrella", "Stars apart", "Separates the stars from the sky and treats each on its own."],
+        ["luna", "Neutral sky", "Removes the city's orange glow without dimming the stars."],
+        ["sol", "Stretch stars", "The faint ones appear; the background stays dark."],
+        ["destello", "Spikes", "Cross-shaped spikes on the bright stars."],
+        ["doble", "Clouds", "Darken or brighten clouds lit by the city."],
+        ["puntos", "Sky noise", "A clean background, with film grain on top."]] } }
   ];
   if (navidad) P.push({ id: "navidad", letra: "N", medio: "assets/navidad.mp4", poster: "assets/navidad.jpg", dur: 10.6,
       es: { titulo: "NAVIDAD", bajada: "Edición de temporada", datos: [
@@ -640,9 +696,9 @@ vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.003130
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
 `;
     const FS = {
-      revelar: `uniform sampler2D t;uniform float ev,lutK;
+      revelar: `uniform sampler2D t,e;uniform float ev,lutK,mz;
 float S(float x,float k){return x+k*(x*x*(3.-2.*x)-x);}
-void main(){vec3 c=lin(texture(t,uv).rgb)*exp2(ev);
+void main(){vec3 c=lin(texture(t,uv).rgb);if(mz>0.)c=mix(c,lin(texture(e,uv).rgb),mz);c*=exp2(ev);   // mz: la misma foto revelada por la app
 if(lutK>0.){vec3 e=srgb(clamp(c,0.,1.));float l=luma(e);   // LUT Ámbar-teal
  vec3 g=vec3(e.r-.05*(1.-l)+.07*l,e.g+.02*(1.-l)+.015*l,e.b+.06*(1.-l)-.08*l);g=clamp(mix(vec3(luma(g)),g,1.08),0.,1.);
  c=mix(c,lin(vec3(S(g.r,.22),S(g.g,.22),S(g.b,.22))),lutK);}
@@ -747,11 +803,15 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       }
       return c;
     }
-    async function cargar(url, trazos) {
+    async function imagen(url) {
       const r = await fetch(url); if (!r.ok) throw new Error(url);
-      const u = URL.createObjectURL(await r.blob()), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u);
+      const u = URL.createObjectURL(await r.blob()), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im;
+    }
+    async function cargar(url, trazos, efecto) {
+      const im = await imagen(url), ef = efecto ? await imagen(efecto) : null;
       if (!iniciar()) throw new Error("sin motor");
-      return { w: im.naturalWidth, h: im.naturalHeight, t: tex(0, 0, im), m: trazos ? tex(0, 0, mascara(im.naturalWidth >> 2, im.naturalHeight >> 2, trazos)) : null };
+      return { w: im.naturalWidth, h: im.naturalHeight, t: tex(0, 0, im), e: ef ? tex(0, 0, ef) : null,
+               m: trazos ? tex(0, 0, mascara(im.naturalWidth >> 2, im.naturalHeight >> 2, trazos)) : null };
     }
     // placas de grano de 1024×1024 a tamaño real de píxel: fina y de grumos; solo se rehacen si cambia el tamaño del grano
     let placas = null, ultimo = null;
@@ -772,7 +832,7 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
       }
       const r = res, hal = (a.halation || 0) / 100, blo = (a.bloom || 0) / 100, diag = Math.hypot(w, h), PI = Math.PI;
       if (cv.width !== ow || cv.height !== oh) { cv.width = ow; cv.height = oh; }
-      pase("revelar", r.rev, { t: f.t }, { ev: a.ev || 0, lutK: (a.lut || 0) / 100 });
+      pase("revelar", r.rev, { t: f.t, e: f.e || f.t }, { ev: a.ev || 0, lutK: (a.lut || 0) / 100, mz: f.e ? (a.mezcla ?? 100) / 100 : 0 });
       const conBlur = a.blur > 0;
       if (conBlur) pase("blur", r.blur, { t: r.rev.t, rv: f.m || f.t }, { k: a.blur / 100, est: a.estelas / 100, hr: f.m ? 1 : 0, c: [a.cx, 1 - a.cy], res: [w, h] });
       const b = conBlur ? r.blur.t : r.rev.t;
@@ -1061,7 +1121,7 @@ o=vec4(srgb(clamp(c,0.,1.)),1);}`
   async function cargarDes() {
     if (cargadas) return; cargadas = true;
     for (const p of P) if (p.des) {
-      try { p.des.foto = await Motor.cargar(p.des.base, p.des.trazos); marco.classList.add("con-control"); if (P[activo] === p) cambiarDes(); }
+      try { p.des.foto = await Motor.cargar(p.des.base, p.des.trazos, p.des.efecto); marco.classList.add("con-control"); if (P[activo] === p) cambiarDes(); }
       catch (e) { if (Motor.roto) break; }
     }
   }
